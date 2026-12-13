@@ -52,9 +52,16 @@ button,select{font:inherit;color:inherit}button{border:1px solid var(--line);bor
 <div class="footer">OpenTriviaQA by uberspot · CC BY-SA 4.0 · Adapted for four-choice gameplay</div>
 </main>
 <script>
-(()=>{
-const $=id=>document.getElementById(id),KEY='trivia_showdown_v4';
-const categories={Geography:['geography','world'],Sports:['sports'],History:['history'],Science:['science-technology'],People:['people','celebrities'],Animals:['animals'],Places:['world','geography'],Mixed:['animals','sports','history','science-technology','people','celebrities','geography','world']};
+const categories={
+ Geography:['geography','world'],
+ Sports:['sports'],
+ History:['history'],
+ Science:['science-technology'],
+ People:['people','celebrities'],
+ Animals:['animals'],
+ Places:['world'],
+ Mixed:['animals','sports','history','science-technology','people','celebrities','geography','world']
+};
 let saved={bank:{},used:[],stats:{},history:[],failed:[]};try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 saved.bank=saved.bank||{};saved.used=Array.isArray(saved.used)?saved.used:[];saved.stats=saved.stats||{};saved.history=Array.isArray(saved.history)?saved.history:[];saved.failed=Array.isArray(saved.failed)?saved.failed:[];
 let loaded=new Set(Object.keys(saved.bank).filter(k=>saved.bank[k]?.length)),selected=null,cat='',score=0,strikes=0,streak=0,num=0,seconds=20,timer=null,locked=false,choice=null,busy=false;
@@ -62,7 +69,22 @@ const sources=n=>['https://raw.githubusercontent.com/uberspot/OpenTriviaQA/maste
 function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){$('loadstatus').textContent='Device storage is full or unavailable.'}}
 function status(s){$('loadstatus').textContent=s}
 function bank(){let m=new Map;Object.values(saved.bank).forEach(a=>(a||[]).forEach(q=>m.set(q.id,q)));return [...m.values()]}
-function qs(c){let s=new Set(categories[c]);return bank().filter(q=>c==='Mixed'||s.has(q.source))}
+function qs(c){
+ const all=bank();
+ if(c==='Mixed') return all;
+
+ const geo=/\b(country|countries|capital|continent|flag|border|currency|population|latitude|longitude|hemisphere|ocean|sea|river|mountain|desert|island|peninsula|strait|gulf|lake|waterfall|climate|timezone|nation)\b/i;
+ const place=/\b(city|town|village|landmark|monument|museum|building|tower|bridge|palace|castle|temple|church|cathedral|stadium|park|memorial|statue|skyscraper|airport|harbor|harbour|square|attraction|ruins)\b/i;
+
+ return all.filter(q=>{
+  const t=[q.question,q.answer,...q.choices].join(' ');
+  if(c==='Geography')
+   return q.source==='geography' || (q.source==='world' && geo.test(t) && !place.test(t));
+  if(c==='Places')
+   return q.source==='world' && place.test(t);
+  return categories[c].includes(q.source);
+ });
+}
 function valid(s,a,b){return !!s&&s.trim().length<=a&&s.trim().split(/\s+/).length<=b}
 function parse(text,source){
  let out=[],q='',ans='',opts=[];
