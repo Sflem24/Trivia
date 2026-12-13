@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123d2b">
+<meta name="description" content="Trivia Showdown — endless multiple-choice trivia.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Trivia Showdown</title>
+<style>
+:root{color-scheme:dark;--bg:#0b2118;--panel:#123526;--panel2:#194532;--line:#315b45;--text:#f4f4e9;--muted:#b7c8ba;--gold:#e7bd62;--green:#39875b;--red:#df6666}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#285b3d 0,#102c20 44%,#091b13 100%);background-attachment:fixed;color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,select{font:inherit;color:inherit}button{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#193c2b;font-weight:750;cursor:pointer;transition:transform .14s,filter .14s}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:linear-gradient(135deg,#347c50,#17452e);border-color:#4a9364;box-shadow:0 5px 16px #0004}.wrap{width:min(680px,100%);margin:auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+.hero{position:relative;overflow:hidden;border-radius:23px;padding:23px;background:radial-gradient(ellipse at 90% 5%,#43855c 0,transparent 40%),linear-gradient(140deg,#0b2c20,#164b34 60%,#102d22);box-shadow:0 12px 32px #0005}.eyebrow{font-size:10px;letter-spacing:3px;font-weight:850;color:var(--gold)}.hero h1{font-size:clamp(29px,8vw,42px);line-height:.98;margin:10px 0 6px;letter-spacing:-1.8px}.hero h1 span{color:var(--gold)}.sub{font-size:12px;color:#d5e2d8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}.stat{background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:10px}.stat small{display:block;color:#c5d5ca;font-size:10px}.stat strong{font-size:21px}.panel{background:linear-gradient(145deg,#153b2b,#102d21);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 7px 22px #0002;margin-top:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:12px}.select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0e291d;margin:12px 0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:12px}.rule{background:#ffffff09;border-radius:12px;padding:9px;font-size:11px;color:var(--muted)}.rule b{color:var(--text)}.track{height:9px;background:#ffffff18;border-radius:20px;overflow:hidden}.fill{height:100%;width:100%;border-radius:20px;background:linear-gradient(90deg,#a5d46c,#e7bd62);transition:width .3s linear}.loadstatus{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--muted);margin:10px 0}.loadbuttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.counts,.history{display:grid;gap:7px;font-size:13px}.countrow{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff12;padding-bottom:6px}.gamehead{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.gamehead .stat{background:#0d291d;text-align:center;border-color:var(--line)}.gamehead strong{font-size:24px}.question{padding:20px;border-radius:19px;background:linear-gradient(145deg,#1a4932,#102e21);border:1px solid #477252;margin:13px 0}.question h2{font-size:clamp(20px,5vw,25px);line-height:1.25;margin:12px 0;min-height:62px}.answer{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin:8px 0;background:#153727;border:1px solid var(--line);min-height:54px}.letter{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#ffffff16;font-size:12px}.answer.selected{border:2px solid #70bd84;background:#286344}.answer.correct{border:2px solid #36b978;background:#1d7046}.answer.wrong{border:2px solid var(--red);background:#642d2d}.feedback{min-height:35px;text-align:center;font-weight:900;display:grid;place-items:center}.success{color:#5cdb91}.failure{color:#ff8585}.hidden{display:none!important}.shake{animation:shake .4s ease}.glow{animation:glow .7s ease}.pop{animation:pop .45s cubic-bezier(.2,1.5,.5,1)}.timer-low{color:#ff7777;animation:pulse .7s infinite}.confetti{position:absolute;top:-12px;width:8px;height:13px;border-radius:2px;animation:fall 1.2s ease-in forwards;pointer-events:none}@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}@keyframes glow{50%{box-shadow:0 0 35px #36b76b88}}@keyframes pop{0%{transform:scale(.7);opacity:.4}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}@keyframes pulse{50%{opacity:.4}}@keyframes fall{to{transform:translateY(240px) rotate(600deg);opacity:0}}.result{text-align:center}.result .big{font-size:54px}.footer{text-align:center;font-size:11px;color:#9eb5a4;padding:16px 8px}
+@media(min-width:600px){.wrap{padding-top:24px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+ <div class="eyebrow">THE ULTIMATE QUIZ CHALLENGE</div>
+ <div class="row"><div><h1>TRIVIA<span>.</span><br>SHOWDOWN</h1><div class="sub">Think fast. Trust your knowledge. Build your streak.</div></div><div style="font-size:54px">🏆</div></div>
+ <div class="stats"><div class="stat"><small>BEST SCORE</small><strong id="best">0</strong></div><div class="stat"><small>QUESTIONS</small><strong id="total">0</strong></div><div class="stat"><small>CATEGORIES</small><strong>8</strong></div></div>
+</header>
+<section id="home">
+ <div class="panel">
+  <div class="row"><b>🎮 Choose your challenge</b><span class="tiny muted">ENDLESS MODE</span></div>
+  <select id="category" class="select"><option>Geography</option><option>Sports</option><option>History</option><option>Science</option><option>People</option><option>Animals</option><option>Places</option><option>Mixed</option></select>
+  <div class="row tiny"><span class="muted">Available questions</span><b id="catcount">0</b></div>
+  <button id="start" class="primary" style="width:100%;margin-top:13px">START GAME →</button>
+  <div class="grid3"><div class="rule">⏱️<br><b>20 sec</b><br>per question</div><div class="rule">🎯<br><b>+10 points</b><br>correct answer</div><div class="rule">❤️<br><b>2 strikes</b><br>game over</div></div>
+ </div>
+ <div class="panel">
+  <div class="row"><b>📚 Question library</b><span class="tiny muted" id="loadtotal">Not loaded</span></div>
+  <div class="track" style="margin-top:12px"><div id="loadbar" class="fill" style="width:0%"></div></div>
+  <div id="loadstatus" class="loadstatus">Load the question bank to begin playing.</div>
+  <div class="loadbuttons"><button id="load" class="primary">⬇ Load Questions</button><button id="retry">↻ Retry Failed</button></div>
+  <p class="tiny muted">Your question bank and used-question history are saved on this device.</p>
+ </div>
+ <div class="panel"><b>📊 Category question counts</b><div id="counts" class="counts" style="margin-top:12px"></div><hr style="border-color:#ffffff18;margin:15px 0"><b>Recent games</b><div id="history" class="history muted" style="margin-top:9px">No games played yet.</div></div>
+</section>
+<section id="game" class="hidden">
+ <div class="panel"><div class="row"><button id="exit" style="padding:8px 11px">← Exit</button><b id="roundcat" class="eyebrow">CATEGORY</b><span class="tiny muted">Q <b id="qnum">1</b></span></div>
+ <div class="gamehead"><div class="stat"><small>SCORE</small><strong id="score">0</strong></div><div class="stat"><small>STREAK</small><strong id="streak">0 🔥</strong></div><div class="stat"><small>STRIKES</small><strong id="strikes">0 / 2</strong></div></div></div>
+ <div class="panel"><div class="row"><b class="tiny">TIME REMAINING</b><b id="time">20</b></div><div class="track" style="margin-top:9px"><div id="timebar" class="fill"></div></div></div>
+ <div id="questioncard" class="question"><div class="eyebrow">YOUR QUESTION</div><h2 id="question">Get ready!</h2><div class="tiny muted">Choose one answer, then submit it.</div></div>
+ <div id="answers"></div><div id="feedback" class="feedback" aria-live="polite"></div>
+ <button id="submit" class="primary" style="width:100%" disabled>SUBMIT ANSWER ✓</button><button id="next" class="primary hidden" style="width:100%">NEXT QUESTION →</button>
+</section>
+<section id="result" class="panel result hidden"><div id="resulticon" class="big">🏆</div><div class="eyebrow">CHALLENGE COMPLETE</div><h2>GAME OVER</h2><p id="resulttext" class="muted"></p><div class="grid3"><div class="stat"><small>FINAL SCORE</small><strong id="finalscore">0</strong></div><div class="stat"><small>QUESTIONS</small><strong id="finalquestions">0</strong></div><div class="stat"><small>CATEGORY</small><strong id="finalcat" style="font-size:14px">—</strong></div></div><button id="again" class="primary" style="width:100%;margin-top:14px">PLAY AGAIN ↻</button><button id="homebutton" style="width:100%;margin-top:8px">BACK TO HOME</button></section>
+<div class="footer">OpenTriviaQA by uberspot · CC BY-SA 4.0 · Adapted for four-choice gameplay</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),KEY='trivia_showdown_v4';
+const categories={Geography:['geography','world'],Sports:['sports'],History:['history'],Science:['science-technology'],People:['people','celebrities'],Animals:['animals'],Places:['world','geography'],Mixed:['animals','sports','history','science-technology','people','celebrities','geography','world']};
+let saved={bank:{},used:[],stats:{},history:[],failed:[]};try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+saved.bank=saved.bank||{};saved.used=Array.isArray(saved.used)?saved.used:[];saved.stats=saved.stats||{};saved.history=Array.isArray(saved.history)?saved.history:[];saved.failed=Array.isArray(saved.failed)?saved.failed:[];
+let loaded=new Set(Object.keys(saved.bank).filter(k=>saved.bank[k]?.length)),selected=null,cat='',score=0,strikes=0,streak=0,num=0,seconds=20,timer=null,locked=false,choice=null,busy=false;
+const sources=n=>['https://raw.githubusercontent.com/uberspot/OpenTriviaQA/master/categories/'+n,'https://cdn.jsdelivr.net/gh/uberspot/OpenTriviaQA@master/categories/'+n];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){$('loadstatus').textContent='Device storage is full or unavailable.'}}
+function status(s){$('loadstatus').textContent=s}
+function bank(){let m=new Map;Object.values(saved.bank).forEach(a=>(a||[]).forEach(q=>m.set(q.id,q)));return [...m.values()]}
+function qs(c){let s=new Set(categories[c]);return bank().filter(q=>c==='Mixed'||s.has(q.source))}
+function valid(s,a,b){return !!s&&s.trim().length<=a&&s.trim().split(/\s+/).length<=b}
+function parse(text,source){
+ let out=[],q='',ans='',opts=[];
+ function finish(){
+  if(!q||!ans||opts.length<4){q='';ans='';opts=[];return}
+  const clean=s=>s.trim().replace(/\s+/g,' ');q=clean(q);ans=clean(ans);let choices=[...new Set(opts.map(clean))];
+  if(!valid(q,145,23)||!valid(ans,34,4)||!choices.includes(ans)){q='';ans='';opts=[];return}
+  let wrong=choices.filter(x=>x!==ans);if(wrong.length<3){q='';ans='';opts=[];return}
+  let seed=q.split('').reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)||7,x=seed,sh=wrong.slice();
+  for(let i=sh.length-1;i>0;i--){x=(x*1664525+1013904223)>>>0;let j=x%(i+1);[sh[i],sh[j]]=[sh[j],sh[i]]}
+  let final=[ans,...sh.slice(0,3)];for(let i=final.length-1;i>0;i--){x=(x*1664525+1013904223)>>>0;let j=x%(i+1);[final[i],final[j]]=[final[j],final[i]]}
+  out.push({id:source+'-'+q.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,42),source,question:q,answer:ans,choices:final});q='';ans='';opts=[];
+ }
+ for(let raw of text.replace(/^\uFEFF/,'').replace(/\r/g,'').split('\n')){let l=raw.trim();if(!l)continue;if(l.startsWith('#Q')){finish();q=l.replace(/^#Q\s*/,'')}else if(l.startsWith('^'))ans=l.replace(/^\^\s*/,'');else{let m=l.match(/^[A-Z][.)]\s*(.+)$/)||l.match(/^[A-Z]\s+(.+)$/);if(m&&q&&ans)opts.push(m[1].trim())}}
+ finish();return out;
+}
+async function fetchSource(n){let errors=[];for(let url of sources(n)){try{let r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let t=await r.text();if(!t.includes('#Q'))throw Error('Unrecognized file format');let p=parse(t,n);if(!p.length)throw Error('No questions passed format filters');return p}catch(e){errors.push(url.split('/')[2]+': '+e.message)}}throw Error(errors.join(' | '))}
+function update(){
+ let total=bank().length;$('total').textContent=total.toLocaleString();$('loadtotal').textContent=total.toLocaleString()+' loaded';$('loadbar').style.width=Math.min(100,total/3000*100)+'%';$('catcount').textContent=qs($('category').value).length;
+ $('counts').innerHTML=Object.keys(categories).map(c=>`<div class="countrow"><span>${c}</span><b>${qs(c).length.toLocaleString()}</b></div>`).join('');
+ $('best').textContent=Math.max(0,...Object.values(saved.stats).map(s=>s.best||0));
+ $('history').innerHTML=saved.history.length?saved.history.slice(0,8).map(h=>`<div class="row"><span>${h.category}</span><b>${h.score} pts · ${h.date}</b></div>`).join(''):'No games played yet.';
+}
+async function load(retry=false){
+ if(busy)return;busy=true;$('load').disabled=$('retry').disabled=true;
+ let names=[...new Set(Object.values(categories).flat())].filter(n=>retry?saved.failed.includes(n):!loaded.has(n));
+ if(!names.length){status(retry?'No failed sources to retry.':'All configured source files have already been loaded.');busy=false;$('load').disabled=$('retry').disabled=false;return}
+ let added=0,errors=[];
+ for(let i=0;i<names.length;i++){let n=names[i];status(`Loading ${n} (${i+1} of ${names.length})…`);try{let parsed=await fetchSource(n),old=new Set((saved.bank[n]||[]).map(q=>q.id)),fresh=parsed.filter(q=>!old.has(q.id));saved.bank[n]=[...(saved.bank[n]||[]),...fresh];loaded.add(n);saved.failed=saved.failed.filter(x=>x!==n);added+=fresh.length}catch(e){errors.push(n+': '+e.message);if(!saved.failed.includes(n))saved.failed.push(n)}save();update()}
+ busy=false;$('load').disabled=$('retry').disabled=false;status(errors.length?`Added ${added} questions. Some sources failed:\n${errors.join('\n')}\n\nTap Retry Failed to try again.`:`Success! Added ${added} questions from ${names.length} files.`);save();update();
+}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+function confetti(){let colors=['#e7bd62','#47b978','#f5f0db','#5b9dd1','#e66b65'];for(let i=0;i<24;i++){let p=document.createElement('i');p.className='confetti';p.style.left=(15+Math.random()*70)+'%';p.style.background=colors[i%colors.length];p.style.animationDelay=Math.random()*.22+'s';$('questioncard').append(p);setTimeout(()=>p.remove(),1600)}}
+function draw(){
+ stop();locked=false;choice=null;let avail=qs(cat).filter(q=>!saved.used.includes(q.id));if(!avail.length){end('No unused questions remain in this category.');return}
+ selected=avail[Math.floor(Math.random()*avail.length)];num++;$('qnum').textContent=num;$('roundcat').textContent=cat.toUpperCase();$('question').textContent=selected.question;$('score').textContent=score;$('strikes').textContent=strikes+' / 2';$('streak').textContent=streak+' 🔥';$('feedback').textContent='';$('next').classList.add('hidden');$('submit').classList.remove('hidden');$('submit').disabled=true;$('answers').innerHTML='';
+ selected.choices.forEach((v,i)=>{let b=document.createElement('button');b.className='answer';let l=document.createElement('span');l.className='letter';l.textContent='ABCD'[i];let t=document.createElement('span');t.textContent=v;b.append(l,t);b.onclick=()=>{if(locked)return;choice=v;[...$('answers').children].forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('submit').disabled=false};$('answers').append(b)});
+ seconds=20;$('time').textContent=20;$('time').classList.remove('timer-low');$('timebar').style.width='100%';timer=setInterval(()=>{seconds--;$('time').textContent=seconds;$('timebar').style.width=seconds/20*100+'%';if(seconds<=5)$('time').classList.add('timer-low');if(seconds<=0)answer(true)},1000);
+}
+function answer(timeout=false){
+ if(locked||!selected||(!timeout&&!choice))return;locked=true;stop();saved.used.push(selected.id);let correct=!timeout&&choice===selected.answer;
+ if(correct){score+=10;streak++}else{strikes++;streak=0}
+ $('score').textContent=score;$('strikes').textContent=strikes+' / 2';$('streak').textContent=streak+' 🔥';
+ let card=$('questioncard');card.classList.remove('shake','glow');void card.offsetWidth;card.classList.add(correct?'glow':'shake');
+ $('feedback').innerHTML=correct?'<span class="success pop">✓ CORRECT! +10 POINTS</span>':`<span class="failure pop">${timeout?'⌛ TIME UP':'✕ NOT QUITE'} — ${selected.answer}</span>`;if(correct)confetti();
+ [...$('answers').children].forEach(b=>{b.disabled=true;let v=b.lastChild.textContent;if(v===selected.answer)b.classList.add('correct');else if(v===choice&&!correct)b.classList.add('wrong')});
+ $('submit').classList.add('hidden');$('next').classList.remove('hidden');$('next').textContent=strikes>=2?'VIEW RESULTS →':'NEXT QUESTION →';save();
+}
+function end(reason){
+ stop();$('game').classList.add('hidden');$('home').classList.add('hidden');$('result').classList.remove('hidden');$('resulttext').textContent=reason;$('finalscore').textContent=score;$('finalquestions').textContent=num;$('finalcat').textContent=cat;$('resulticon').textContent=score>=50?'🏆':score>=20?'🥈':'🎯';
+ let s=saved.stats[cat]||{games:0,best:0,average:0,total:0};s.games++;s.best=Math.max(s.best,score);s.total=(s.total||0)+score;s.average=s.total/s.games;saved.stats[cat]=s;saved.history.unshift({category:cat,score,date:new Date().toLocaleDateString()});saved.history=saved.history.slice(0,30);save();update();
+}
+function start(){cat=$('category').value;if(!qs(cat).some(q=>!saved.used.includes(q.id))){status('No unused questions are loaded for '+cat+'. Load questions first or choose another category.');return}score=0;strikes=0;streak=0;num=0;$('home').classList.add('hidden');$('result').classList.add('hidden');$('game').classList.remove('hidden');draw()}
+function home(){stop();$('game').classList.add('hidden');$('result').classList.add('hidden');$('home').classList.remove('hidden')}
+$('load').onclick=()=>load(false);$('retry').onclick=()=>load(true);$('category').onchange=update;$('start').onclick=start;$('submit').onclick=()=>answer(false);$('next').onclick=()=>strikes>=2?end('You reached two strikes.'):draw();$('again').onclick=start;$('homebutton').onclick=home;$('exit').onclick=home;
+update();if(bank().length)status('Restored '+bank().length+' saved questions from this device. Load more whenever you want.');
+})();
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
